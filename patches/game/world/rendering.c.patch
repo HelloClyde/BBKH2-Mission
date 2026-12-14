@@ -1,0 +1,60 @@
+@@ 1 0 @@
++#include "port.h"
++#include "profile.h"
+@@ 13 8 @@
++#include "h2_string.h"
+@@ 43 2 @@
+@@ 53 1 @@
++            g_actors_record_field_90 = 0;
+@@ 81 2 @@
++                                    bytes_fill((uint8_t *)(&g_enemies_id + rendering_term_next * 4), '\0', 0x1a8);
+@@ 84 2 @@
++                                    (&g_enemies_record_field_34)[rendering_term_previous] =
+@@ 117 3 @@
++                if ((((rendering_term_previous < 480 + 1) && (world_position < 272 - 23)) &&
++                     (0 - 1 < (int)(rendering_term_previous + (uint32_t)rendering_term[2]))) &&
++                    (0 - 1 < (int)(world_position + (uint32_t)rendering_term[3]))) {
+@@ 178 2 @@
++                if ((world_position_next + 30 >= 0 && world_position_next - 30 < 480) &&
++                    ((0 - 1 < (int)(top + 7) && ((int)top < 272)))) {
+@@ 189 3 @@
++            } else if (((world_position_next + 20 >= 0 && world_position_next - 20 < 480) &&
++                        (0 - 1 < (int)(top + 5))) &&
++                       ((int)top < 272)) {
+@@ 280 2 @@
++            if (((((int)x < 480) && ((int)y < 272)) && (0 - 1 < (int)(x + masked_value * 2))) &&
++                (0 - 1 < (int)(y + 0xf))) {
+@@ 338 1 @@
++            if (((uint8_t *)(rendering_term_limit + g_world_map_loading_state_next))[1] == 0) {
+@@ 368 1 @@
++            if (world_position < 480 + 1) {
+@@ 371 3 @@
++                if (((rendering_term_previous < 272 + 1) &&
++                     (0 - 1 < (int)(world_position + (uint32_t)rendering_term[2]))) &&
++                    (0 - 1 < (int)(rendering_term_previous + (uint32_t)rendering_term[3]))) {
+@@ 392 22 @@
+@@ 660 1 @@
++                            if (locals.world_x + 64 >= 0 && locals.world_x < 480) {
+@@ 705 14 @@
+@@ 737 2 @@
++        (g_map_redraw_required != 0)) {
+@@ 741 0 @@
++    } else {
++        /* A viewport update already leaves the terrain in both canvases. */
++        (*h1_gui->canvas_copy)(g_map_canvas, g_scene_canvas);
+@@ 742 1 @@
++    profile_mark(TERRAIN);
+@@ 744 0 @@
++    profile_mark(SCENERY);
+@@ 745 0 @@
++    profile_mark(ENTITIES);
+@@ 746 0 @@
++    profile_mark(SORTED_OBJECTS);
++    Pixel *scene = g_map_canvas < CANVASES ? surfaces[g_map_canvas].p : NULL;
++    if (scene) weather_draw(scene, g_map_resource_id, (int16_t)g_camera_x, (int16_t)g_camera_y, now_ms());
++    profile_mark(WEATHER);
+@@ 749 2 @@
+@@ 753 5 @@
++    if (scene) minimap_draw(scene);
+@@ 759 1 @@
++    profile_mark(HUD);

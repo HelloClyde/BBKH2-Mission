@@ -1,0 +1,6 @@
+@@ 5 0 @@
++#include "port.h"
+@@ 240 0 @@
++        mission_plain = 1;
+@@ 241 0 @@
++        mission_plain = 0;

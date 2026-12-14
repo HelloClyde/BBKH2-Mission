@@ -1,0 +1,9 @@
+@@ 1 0 @@
++#include "port.h"
+@@ 6 5 @@
++#include "port.h"
+@@ 127 1 @@
++    return mission_hit(image, frame, descriptor[2], descriptor[3], x, y);
+@@ 140 1 @@
+@@ 152 1 @@
+@@ 154 1 @@

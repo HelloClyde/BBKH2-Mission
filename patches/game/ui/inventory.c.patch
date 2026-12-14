@@ -1,0 +1,2 @@
+@@ 793 1 @@
++                image_draw(item_id, destination_x, (short)(intptr_t)default_slot, destination_x_next,

@@ -1,0 +1,50 @@
+@@ 1 0 @@
++#include "port.h"
+@@ 19 1 @@
+@@ 26 0 @@
++
++/* Encode a copy so the live session remains playable after a failed save. */
++static void write_encoded(uint32_t file_handle, uint32_t source, uint32_t count)
++{
++    uint8_t copy[0x2738];
++    memcpy(copy, (const void *)source, count);
++    savegame_encode_bytes((int)copy, count);
++    (*h1_gui->file_write)((uint32_t)copy, 1, count, file_handle);
++}
+@@ 46 1 @@
++    uint8_t allocation[0x96];
+@@ 57 3 @@
++    write_encoded(file_handle, (uint32_t)(-0x7e2399e0), 0x2738);
+@@ 61 1 @@
++    {
+@@ 99 2 @@
++        write_encoded(file_handle, (uint32_t)((int)allocation), 0x96);
+@@ 102 27 @@
++        write_encoded(file_handle, (uint32_t)(-0x7e255870), 0x50);
++        write_encoded(file_handle, (uint32_t)(-0x7e23a960), 0x280);
++        write_encoded(file_handle, (uint32_t)(-0x7e2864e0), 0x4b0);
++        write_encoded(file_handle, (uint32_t)(-0x7e223a10), 800);
++        write_encoded(file_handle, (uint32_t)(-0x7e255810), 0x78);
++        write_encoded(file_handle, (uint32_t)(g_story_flag_bits), 400);
++        write_encoded(file_handle, (uint32_t)(-0x7e286a60), 200);
++        write_encoded(file_handle, (uint32_t)(-0x7e2817d0), 0x28);
++        write_encoded(file_handle, (uint32_t)(-0x7e2236f0), 0x730);
++        write_encoded(file_handle, (uint32_t)(-0x7e23acf0), 0x38e);
++        write_encoded(file_handle, (uint32_t)(-0x7e239a50), 100);
++        write_encoded(file_handle, (uint32_t)(-0x7e220870), 0x50);
++        write_encoded(file_handle, (uint32_t)(-0x7e281820), 0x4e);
+@@ 142 5 @@
++        write_encoded(file_handle, (uint32_t)((int)locals.record_buffer_next), 2);
++        write_encoded(file_handle, (uint32_t)(-0x7e23f040), 100);
+@@ 153 4 @@
++                write_encoded(file_handle, (uint32_t)(*(uint32_t *)((int)&g_item_extra_records + shifted_value)), 0x4c);
+@@ 172 2 @@
++        write_encoded(file_handle, (uint32_t)((int)locals.record_buffer_next), 2);
+@@ 178 2 @@
++                write_encoded(file_handle, (uint32_t)((int)savegame_term_next), 0x1a8);
+@@ 435 1 @@
+@@ 784 2 @@
++            savegame_result = (*h1_gui->file_close)(file_handle) == 0;
++        }
++        if (!savegame_result) {
++            prompt("写入失败，请检查 B 盘空间后重试。", "保存进度", 0);

@@ -1,0 +1,2 @@
+@@ 35 13 @@
++        generation_term_next = (uint8_t *)resource_data_get(resource_id);

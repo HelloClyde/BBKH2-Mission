@@ -1,0 +1,112 @@
+@@ 1 0 @@
++#include "port.h"
+@@ 13 2 @@
+@@ 16 2 @@
+@@ 19 2 @@
++enum { DEVICE_TAB=3, KEY_X=201, KEY_Y=74, KEY_DX=60, KEY_DY=51 };
++
++static uint8_t select_device_key(uint8_t bindings, int x, int y)
+@@ 22 7 @@
++    if (x>=244 && x<319 && y>=175 && y<208) return DEFAULT_KEYS;
++    int keys[]={bindings&3,(bindings>>2)&3};
++    for(int row=0;row<2;row++) for(int col=0;col<4;col++) {
++        if(abs(x-(KEY_X+KEY_DX*col+25))>=30 || abs(y-(KEY_Y+KEY_DY*row+13))>=21)
++            continue;
++        if(keys[1-row]==col) keys[1-row]=keys[row];
++        keys[row]=col;
++    }
++    return 0xa0|keys[0]|(keys[1]<<2);
+@@ 30 0 @@
++
++/* Reuse the settings artwork, including its bronze switch frames and
++   original footer. Keep only the text and current selection dynamic. */
++static void settings_caption(Pixel *p, int x, int y, const char *label)
++{
++    text(p,x+1,y,12,0x9280,-1,label);
++    text(p,x,y,12,0xfe60,-1,label);
++}
++
++static void draw_device_keys(U canvas, U display, uint8_t bindings)
++{
++    static const char *const names[]={"退出","确定","左键","右键"};
++    Pixel *p=surfaces[canvas].p;
++    fill(p,117,49,328,127,p[60*WIDTH+125]);
++    for(int row=0;row<2;row++) {
++        int y=KEY_Y+row*KEY_DY;
++        settings_caption(p,134,y+7,row?"魔法攻击：":"普通攻击：");
++        for(int col=0;col<4;col++) {
++            int x=KEY_X+col*KEY_DX;
++            int active=((bindings>>(row*2))&3)==col;
++            image_draw(display,x,y,50,27,255,91,canvas,0);
++            for(int j=5;j<22;j++) {
++                Pixel *line=p+(y+j)*WIDTH+x;
++                for(int i=10;i<40;i++) line[i]=line[6+i%4];
++            }
++            text(p,x+14,y+8,12,0,-1,names[col]);
++            text(p,x+13,y+7,12,active?0xffff:0xfe60,-1,names[col]);
++            if(active) {
++                for(int i=-3;i<=3;i++)
++                    fill(p,x-4,y+13+i,4-abs(i),1,0xfe60);
++            }
++        }
++    }
++}
++
++static void draw_device_tab(U canvas, int selected)
++{
++    Pixel *p=surfaces[canvas].p;
++    if(selected) {
++        fill(p,31,134,86,28,p[60*WIDTH+125]);
++    } else {
++        fill(p,31,134,1,28,0x18a0);
++        fill(p,32,134,84,1,0x9c50);
++        fill(p,32,161,84,1,0x1060);
++    }
++    settings_caption(p,48,142,"机身按键");
++}
++
+@@ 37 0 @@
++    uint8_t physical=combat_keys;
+@@ 177 2 @@
+@@ 229 10 @@
++                if (locals.event == 1 || locals.event == 2) {
++                    unsigned x=(uint16_t)locals.saved_value_part, y=locals.saved_value_part>>16;
++                    if (x-31<85 && y-134<28) {
++                        if (locals.event==1) {
++                            setting_term_previous=DEVICE_TAB;
++                            locals.destination_x=0xff;
++                            locals.saved_value_limit=1;
++                            audio_play_sample(4,locals.sample_descriptor,1,1);
++                        }
++                        goto continue_settings_part;
++                    }
++                    if (setting_term_previous==DEVICE_TAB && x-117<329 && y-48<160) {
++                        if (locals.event==2) {
++                            physical=select_device_key(physical,x,y);
++                            locals.saved_value_limit=1;
++                            audio_play_sample(4,locals.sample_descriptor_next,1,1);
++                        }
++                        goto continue_settings_part;
++                    }
+@@ 244 2 @@
+@@ 388 2 @@
+@@ 642 7 @@
+@@ 662 1 @@
++                                    (*h1_gui->file_write)((uint32_t)&physical, 1, 1, file_handle);
+@@ 665 1 @@
++                                if (file_handle && !(*h1_gui->file_close)(file_handle))
++                                    combat_keys_load(physical);
++                                else
++                                    prompt("设置保存失败，请检查数据盘。","游戏设置",0);
+@@ 685 2 @@
++                        int page=setting_term_previous==DEVICE_TAB?1:setting_term_previous;
++                        image_draw(locals.image_descriptor[page],0,0,WIDTH,HEIGHT,0,0,canvas_next,0);
++                        if (setting_term_previous==DEVICE_TAB) {
++                            for(int y=76;y<105;y++)
++                                copy_pixels(surfaces[canvas_next].p+y*WIDTH+31,
++                                            surfaces[canvas].p+y*WIDTH+31,86);
++                            image_draw(locals.image_descriptor[0],31,76,86,29,31,76,canvas_next,0);
++                            draw_device_keys(canvas_next,locals.image_descriptor[1],physical);
++                        }
+@@ 836 4 @@
++                        draw_device_tab(canvas_next,setting_term_previous==DEVICE_TAB);

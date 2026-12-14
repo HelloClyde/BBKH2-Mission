@@ -1,0 +1,6 @@
+@@ 58 2 @@
++    if ((stream_handle == (intptr_t)g_runtime_formatting_state) ||
++        (formatting_term_next = 0xffffffff, stream_handle == (intptr_t)g_runtime_formatting_state_next)) {
+@@ 1031 2 @@
++    if ((stream_handle == (intptr_t)g_runtime_formatting_state) ||
++        (formatting_result = 0xffffffff, stream_handle == (intptr_t)g_runtime_formatting_state_next)) {

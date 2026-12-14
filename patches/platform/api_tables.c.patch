@@ -1,0 +1,422 @@
+@@ 1 1 @@
++#include "port.h"
+@@ 4 1 @@
++static uint32_t mission_gui_message_box_extended(uint32_t owner, uint32_t message, uint32_t title,
+@@ 8 1 @@
++    return mission_api_call(0, 0x2b8, arguments);
+@@ 11 1 @@
++static uint32_t mission_gui_application_enable(uint32_t enabled)
+@@ 14 1 @@
++    return mission_api_call(0, 0x6a8, arguments);
+@@ 16 2 @@
++/** 报告 H2 应用环境已经就绪。 */
++static uint32_t mission_gui_application_ready(void)
+@@ 20 1 @@
++    return mission_api_call(0, 0x6e0, arguments);
+@@ 23 1 @@
++static uint32_t mission_gui_session_begin(void)
+@@ 26 1 @@
++    return mission_api_call(0, 0x84c, arguments);
+@@ 29 1 @@
++static uint32_t mission_gui_session_end(void)
+@@ 32 1 @@
++    return mission_api_call(0, 0x850, arguments);
+@@ 35 1 @@
++static uint32_t mission_gui_event_poll(uint32_t event)
+@@ 38 1 @@
++    return mission_api_call(0, 0x854, arguments);
+@@ 41 1 @@
++static uint32_t mission_gui_event_post(uint32_t event_type, uint32_t event_code,
+@@ 45 1 @@
++    return mission_api_call(0, 0x858, arguments);
+@@ 48 1 @@
++static uint32_t mission_gui_event_clear_queue(void)
+@@ 51 1 @@
++    return mission_api_call(0, 0x85c, arguments);
+@@ 54 1 @@
++static uint32_t mission_gui_heap_allocate(uint32_t byte_count)
+@@ 57 1 @@
++    return mission_api_call(0, 0x860, arguments);
+@@ 60 1 @@
++static uint32_t mission_gui_heap_release(uint32_t allocation)
+@@ 63 1 @@
++    return mission_api_call(0, 0x864, arguments);
+@@ 66 1 @@
++static uint32_t mission_gui_format_string(uint32_t destination, uint32_t format,
+@@ 70 1 @@
++    return mission_api_call(0, 0x868, arguments);
+@@ 73 1 @@
++static uint32_t mission_gui_string_copy(uint32_t destination, uint32_t source)
+@@ 76 1 @@
++    return mission_api_call(0, 0x86c, arguments);
+@@ 79 1 @@
++static uint32_t mission_gui_string_length(uint32_t text)
+@@ 82 1 @@
++    return mission_api_call(0, 0x870, arguments);
+@@ 85 1 @@
++static uint32_t mission_gui_string_compare(uint32_t left, uint32_t right)
+@@ 88 1 @@
++    return mission_api_call(0, 0x874, arguments);
+@@ 91 1 @@
++static uint32_t mission_gui_bytes_move(uint32_t destination, uint32_t source, uint32_t byte_count)
+@@ 94 1 @@
++    return mission_api_call(0, 0x878, arguments);
+@@ 97 1 @@
++static uint32_t mission_gui_bytes_fill(uint32_t destination, uint32_t value, uint32_t byte_count)
+@@ 100 1 @@
++    return mission_api_call(0, 0x87c, arguments);
+@@ 103 1 @@
++static uint32_t mission_gui_integer_format(uint32_t value, uint32_t destination, uint32_t base)
+@@ 106 1 @@
++    return mission_api_call(0, 0x880, arguments);
+@@ 109 1 @@
++static uint32_t mission_gui_screen_bounds(uint32_t screen_rectangles)
+@@ 112 1 @@
++    return mission_api_call(0, 0x884, arguments);
+@@ 115 1 @@
++static uint32_t mission_gui_random_seed(uint32_t seed)
+@@ 118 1 @@
++    return mission_api_call(0, 0x888, arguments);
+@@ 121 1 @@
++static uint32_t mission_gui_random_next(void)
+@@ 124 1 @@
++    return mission_api_call(0, 0x88c, arguments);
+@@ 127 1 @@
++static uint32_t mission_gui_timer_start(uint32_t timer_id, uint32_t interval_ms)
+@@ 130 1 @@
++    return mission_api_call(0, 0x890, arguments);
+@@ 133 1 @@
++static uint32_t mission_gui_timer_stop(uint32_t timer_id)
+@@ 136 1 @@
++    return mission_api_call(0, 0x894, arguments);
+@@ 139 1 @@
++static uint32_t mission_gui_canvas_create(void)
+@@ 142 1 @@
++    return mission_api_call(0, 0x898, arguments);
+@@ 145 1 @@
++static uint32_t mission_gui_canvas_release(uint32_t canvas)
+@@ 148 1 @@
++    return mission_api_call(0, 0x89c, arguments);
+@@ 151 1 @@
++static uint32_t mission_gui_canvas_copy(uint32_t destination_canvas, uint32_t source_canvas)
+@@ 154 1 @@
++    return mission_api_call(0, 0x8a0, arguments);
+@@ 157 1 @@
++static uint32_t mission_gui_canvas_copy_region(uint32_t destination_x, uint32_t destination_y,
+@@ 165 1 @@
++    return mission_api_call(0, 0x8a8, arguments);
+@@ 168 1 @@
++static uint32_t mission_gui_canvas_clear(uint32_t canvas)
+@@ 171 1 @@
++    return mission_api_call(0, 0x8bc, arguments);
+@@ 174 1 @@
++static uint32_t mission_gui_canvas_clear_region(uint32_t left, uint32_t top, uint32_t right,
+@@ 178 1 @@
++    return mission_api_call(0, 0x8c0, arguments);
+@@ 181 1 @@
++static uint32_t mission_gui_image_blit(uint32_t destination_x, uint32_t destination_y, uint32_t width,
+@@ 189 1 @@
++    return mission_api_call(0, 0x8c4, arguments);
+@@ 192 1 @@
++static uint32_t mission_gui_image_blit_alpha(uint32_t destination_x, uint32_t destination_y,
+@@ 201 1 @@
++    return mission_api_call(0, 0x8c8, arguments);
+@@ 204 1 @@
++static uint32_t mission_gui_line_draw(uint32_t x1, uint32_t y1, uint32_t x2, uint32_t y2,
+@@ 208 1 @@
++    return mission_api_call(0, 0x8dc, arguments);
+@@ 211 1 @@
++static uint32_t mission_gui_rectangle_outline(uint32_t left, uint32_t top, uint32_t right,
+@@ 216 1 @@
++    return mission_api_call(0, 0x8e0, arguments);
+@@ 219 1 @@
++static uint32_t mission_gui_rectangle_fill(uint32_t left, uint32_t top, uint32_t right, uint32_t bottom,
+@@ 223 1 @@
++    return mission_api_call(0, 0x8e4, arguments);
+@@ 226 1 @@
++static uint32_t mission_gui_canvas_read_pixels(uint32_t pixel_pointer_out, uint32_t canvas)
+@@ 229 1 @@
++    return mission_api_call(0, 0x8f4, arguments);
+@@ 232 1 @@
++static uint32_t mission_gui_canvas_flush(uint32_t canvas, uint32_t reserved)
+@@ 235 1 @@
++    return mission_api_call(0, 0x8f8, arguments);
+@@ 238 1 @@
++static uint32_t mission_gui_text_background_set(uint32_t color, uint32_t canvas)
+@@ 241 1 @@
++    return mission_api_call(0, 0x8fc, arguments);
+@@ 244 1 @@
++static uint32_t mission_gui_text_foreground_set(uint32_t color, uint32_t canvas)
+@@ 247 1 @@
++    return mission_api_call(0, 0x900, arguments);
+@@ 250 1 @@
++static uint32_t mission_gui_text_style_set(uint32_t text_style, uint32_t canvas)
+@@ 253 1 @@
++    return mission_api_call(0, 0x904, arguments);
+@@ 256 1 @@
++static uint32_t mission_gui_font_select(uint32_t font_id, uint32_t canvas)
+@@ 259 1 @@
++    return mission_api_call(0, 0x908, arguments);
+@@ 262 1 @@
++static uint32_t mission_gui_font_metrics(uint32_t font_metrics, uint32_t canvas)
+@@ 265 1 @@
++    return mission_api_call(0, 0x90c, arguments);
+@@ 268 1 @@
++static uint32_t mission_gui_text_draw(uint32_t x, uint32_t y, uint32_t text, uint32_t canvas)
+@@ 271 1 @@
++    return mission_api_call(0, 0x910, arguments);
+@@ 274 1 @@
++static uint32_t mission_gui_text_draw_mode(uint32_t x, uint32_t y, uint32_t text, uint32_t canvas,
+@@ 278 1 @@
++    return mission_api_call(0, 0x914, arguments);
+@@ 281 1 @@
++static uint32_t mission_gui_file_remove(uint32_t path)
+@@ 284 1 @@
++    return mission_api_call(0, 0x91c, arguments);
+@@ 287 1 @@
++static uint32_t mission_gui_file_close(uint32_t file_handle)
+@@ 290 1 @@
++    return mission_api_call(0, 0x924, arguments);
+@@ 293 1 @@
++static uint32_t mission_gui_file_open(uint32_t path, uint32_t mode)
+@@ 296 1 @@
++    return mission_api_call(0, 0x934, arguments);
+@@ 299 1 @@
++static uint32_t mission_gui_file_write_character(uint32_t character, uint32_t file_handle)
+@@ 302 1 @@
++    return mission_api_call(0, 0x938, arguments);
+@@ 305 1 @@
++static uint32_t mission_gui_file_read_character(uint32_t file_handle, uint32_t reserved)
+@@ 308 1 @@
++    return mission_api_call(0, 0x93c, arguments);
+@@ 311 1 @@
++static uint32_t mission_gui_file_read(uint32_t destination, uint32_t element_size,
+@@ 315 1 @@
++    return mission_api_call(0, 0x940, arguments);
+@@ 318 1 @@
++static uint32_t mission_gui_file_seek(uint32_t file_handle, uint32_t offset, uint32_t origin)
+@@ 321 1 @@
++    return mission_api_call(0, 0x944, arguments);
+@@ 324 1 @@
++static uint32_t mission_gui_file_position(uint32_t file_handle)
+@@ 327 1 @@
++    return mission_api_call(0, 0x948, arguments);
+@@ 330 1 @@
++static uint32_t mission_gui_file_write(uint32_t source, uint32_t element_size, uint32_t element_count,
+@@ 334 1 @@
++    return mission_api_call(0, 0x94c, arguments);
+@@ 337 1 @@
++static uint32_t mission_gui_image_decode(uint32_t image_descriptor, uint32_t encoded_data,
+@@ 341 1 @@
++    return mission_api_call(0, 0x98c, arguments);
+@@ 344 1 @@
++static uint32_t mission_gui_image_release(uint32_t image_descriptor)
+@@ 347 1 @@
++    return mission_api_call(0, 0x990, arguments);
+@@ 350 1 @@
++static uint32_t mission_gui_image_pixels_lock(uint32_t pixel_descriptor, uint32_t image_descriptor)
+@@ 353 1 @@
++    return mission_api_call(0, 0x994, arguments);
+@@ 356 1 @@
++static uint32_t mission_gui_wireless_configure(uint32_t configuration, uint32_t flags)
+@@ 359 1 @@
++    return mission_api_call(0, 0x998, arguments);
+@@ 362 1 @@
++static uint32_t mission_gui_wireless_initialize(uint32_t timeout)
+@@ 365 1 @@
++    return mission_api_call(0, 0x99c, arguments);
+@@ 368 1 @@
++static uint32_t mission_gui_wireless_tx_configure(uint32_t configuration)
+@@ 371 1 @@
++    return mission_api_call(0, 0x9a0, arguments);
+@@ 374 1 @@
++static uint32_t mission_gui_wireless_rx_configure(uint32_t configuration)
+@@ 377 1 @@
++    return mission_api_call(0, 0x9a4, arguments);
+@@ 380 1 @@
++static uint32_t mission_gui_wireless_receive(uint32_t channel, uint32_t buffer, uint32_t byte_count,
+@@ 384 1 @@
++    return mission_api_call(0, 0x9bc, arguments);
+@@ 387 1 @@
++static uint32_t mission_gui_wireless_send(uint32_t buffer, uint32_t byte_count, uint32_t flags)
+@@ 390 1 @@
++    return mission_api_call(0, 0x9c0, arguments);
+@@ 393 1 @@
++static uint32_t mission_gui_wireless_ready(void)
+@@ 396 1 @@
++    return mission_api_call(0, 0x9c4, arguments);
+@@ 399 1 @@
++static uint32_t mission_gui_key_is_down(uint32_t key_code)
+@@ 402 1 @@
++    return mission_api_call(0, 0x9d8, arguments);
+@@ 405 1 @@
++static uint32_t mission_gui_message_box(uint32_t message, uint32_t title, uint32_t buttons)
+@@ 408 1 @@
++    return mission_api_call(0, 0x9dc, arguments);
+@@ 411 1 @@
++static uint32_t mission_gui_text_input_dialog(uint32_t text_buffer, uint32_t capacity, uint32_t title)
+@@ 414 1 @@
++    return mission_api_call(0, 0x9e8, arguments);
+@@ 417 1 @@
++static uint32_t mission_gui_image_pixels_query(uint32_t pixel_descriptor, uint32_t image_descriptor)
+@@ 420 1 @@
++    return mission_api_call(0, 0x9f4, arguments);
+@@ 423 1 @@
++static uint32_t mission_gui_application_register(uint32_t application_name, uint32_t flags)
+@@ 426 1 @@
++    return mission_api_call(0, 0xaa4, arguments);
+@@ 429 1 @@
++static uint32_t mission_gui_application_unregister(uint32_t application_name, uint32_t flags)
+@@ 432 1 @@
++    return mission_api_call(0, 0xaa8, arguments);
+@@ 435 1 @@
++static uint32_t mission_gui_input_method_enable(uint32_t enabled)
+@@ 438 1 @@
++    return mission_api_call(0, 0xad8, arguments);
+@@ 441 1 @@
++static uint32_t mission_gui_input_method_status(void)
+@@ 444 1 @@
++    return mission_api_call(0, 0xadc, arguments);
+@@ 447 69 @@
++    .message_box_extended = mission_gui_message_box_extended,
++    .application_enable = mission_gui_application_enable,
++    .application_ready = mission_gui_application_ready,
++    .session_begin = mission_gui_session_begin,
++    .session_end = mission_gui_session_end,
++    .event_poll = mission_gui_event_poll,
++    .event_post = mission_gui_event_post,
++    .event_clear_queue = mission_gui_event_clear_queue,
++    .heap_allocate = mission_gui_heap_allocate,
++    .heap_release = mission_gui_heap_release,
++    .format_string = mission_gui_format_string,
++    .string_copy = mission_gui_string_copy,
++    .string_length = mission_gui_string_length,
++    .string_compare = mission_gui_string_compare,
++    .bytes_move = mission_gui_bytes_move,
++    .bytes_fill = mission_gui_bytes_fill,
++    .integer_format = mission_gui_integer_format,
++    .screen_bounds = mission_gui_screen_bounds,
++    .random_seed = mission_gui_random_seed,
++    .random_next = mission_gui_random_next,
++    .timer_start = mission_gui_timer_start,
++    .timer_stop = mission_gui_timer_stop,
++    .canvas_create = mission_gui_canvas_create,
++    .canvas_release = mission_gui_canvas_release,
++    .canvas_copy = mission_gui_canvas_copy,
++    .canvas_copy_region = mission_gui_canvas_copy_region,
++    .canvas_clear = mission_gui_canvas_clear,
++    .canvas_clear_region = mission_gui_canvas_clear_region,
++    .image_blit = mission_gui_image_blit,
++    .image_blit_alpha = mission_gui_image_blit_alpha,
++    .line_draw = mission_gui_line_draw,
++    .rectangle_outline = mission_gui_rectangle_outline,
++    .rectangle_fill = mission_gui_rectangle_fill,
++    .canvas_read_pixels = mission_gui_canvas_read_pixels,
++    .canvas_flush = mission_gui_canvas_flush,
++    .text_background_set = mission_gui_text_background_set,
++    .text_foreground_set = mission_gui_text_foreground_set,
++    .text_style_set = mission_gui_text_style_set,
++    .font_select = mission_gui_font_select,
++    .font_metrics = mission_gui_font_metrics,
++    .text_draw = mission_gui_text_draw,
++    .text_draw_mode = mission_gui_text_draw_mode,
++    .file_remove = mission_gui_file_remove,
++    .file_close = mission_gui_file_close,
++    .file_open = mission_gui_file_open,
++    .file_write_character = mission_gui_file_write_character,
++    .file_read_character = mission_gui_file_read_character,
++    .file_read = mission_gui_file_read,
++    .file_seek = mission_gui_file_seek,
++    .file_position = mission_gui_file_position,
++    .file_write = mission_gui_file_write,
++    .image_decode = mission_gui_image_decode,
++    .image_release = mission_gui_image_release,
++    .image_pixels_lock = mission_gui_image_pixels_lock,
++    .wireless_configure = mission_gui_wireless_configure,
++    .wireless_initialize = mission_gui_wireless_initialize,
++    .wireless_tx_configure = mission_gui_wireless_tx_configure,
++    .wireless_rx_configure = mission_gui_wireless_rx_configure,
++    .wireless_receive = mission_gui_wireless_receive,
++    .wireless_send = mission_gui_wireless_send,
++    .wireless_ready = mission_gui_wireless_ready,
++    .key_is_down = mission_gui_key_is_down,
++    .message_box = mission_gui_message_box,
++    .text_input_dialog = mission_gui_text_input_dialog,
++    .image_pixels_query = mission_gui_image_pixels_query,
++    .application_register = mission_gui_application_register,
++    .application_unregister = mission_gui_application_unregister,
++    .input_method_enable = mission_gui_input_method_enable,
++    .input_method_status = mission_gui_input_method_status,
+@@ 518 2 @@
++/** 设置全局音量并同步 H2 混音器。 */
++static uint32_t mission_system_audio_volume_set(uint32_t volume)
+@@ 522 1 @@
++    return mission_api_call(2, 0x40, arguments);
+@@ 525 1 @@
++static uint32_t mission_system_audio_volume_get(void)
+@@ 528 1 @@
++    return mission_api_call(2, 0x44, arguments);
+@@ 531 1 @@
++static uint32_t mission_system_audio_channel_stop(uint32_t channel)
+@@ 534 1 @@
++    return mission_api_call(2, 0x50, arguments);
+@@ 537 1 @@
++static uint32_t mission_system_audio_sample_release(uint32_t sample_descriptor)
+@@ 540 1 @@
++    return mission_api_call(2, 0x54, arguments);
+@@ 542 2 @@
++/** 按原配置建立 H2 音频设备。 */
++static uint32_t mission_system_audio_device_open(uint32_t audio_configuration)
+@@ 546 1 @@
++    return mission_api_call(2, 0x58, arguments);
+@@ 549 1 @@
++static uint32_t mission_system_audio_channel_play(uint32_t channel, uint32_t sample_descriptor,
+@@ 553 1 @@
++    return mission_api_call(2, 0x5c, arguments);
+@@ 555 2 @@
++/** 继续 H2 音频设备。 */
++static uint32_t mission_system_audio_device_resume(void)
+@@ 559 1 @@
++    return mission_api_call(2, 0x60, arguments);
+@@ 561 2 @@
++/** 暂停 H2 音频设备。 */
++static uint32_t mission_system_audio_device_pause(void)
+@@ 565 1 @@
++    return mission_api_call(2, 0x64, arguments);
+@@ 567 2 @@
++/** 关闭 H2 音频设备并清理混音状态。 */
++static uint32_t mission_system_audio_device_close(void)
+@@ 571 1 @@
++    return mission_api_call(2, 0x68, arguments);
+@@ 574 1 @@
++static uint32_t mission_system_system_status(void)
+@@ 577 1 @@
++    return mission_api_call(2, 0x8c, arguments);
+@@ 580 1 @@
++static uint32_t mission_system_system_capabilities(void)
+@@ 583 1 @@
++    return mission_api_call(2, 0x90, arguments);
+@@ 586 11 @@
++    .audio_volume_set = mission_system_audio_volume_set,
++    .audio_volume_get = mission_system_audio_volume_get,
++    .audio_channel_stop = mission_system_audio_channel_stop,
++    .audio_sample_release = mission_system_audio_sample_release,
++    .audio_device_open = mission_system_audio_device_open,
++    .audio_channel_play = mission_system_audio_channel_play,
++    .audio_device_resume = mission_system_audio_device_resume,
++    .audio_device_pause = mission_system_audio_device_pause,
++    .audio_device_close = mission_system_audio_device_close,
++    .system_status = mission_system_system_status,
++    .system_capabilities = mission_system_system_capabilities,
+@@ 600 1 @@
++static uint32_t mission_files_filesystem_capacity(uint32_t device, uint32_t capacity)
+@@ 603 1 @@
++    return mission_api_call(1, 0x48, arguments);
+@@ 606 1 @@
++    .filesystem_capacity = mission_files_filesystem_capacity,
+@@ 610 1 @@
++static uint32_t mission_resources_diagnostic_log(uint32_t format, uint32_t value)
+@@ 613 1 @@
++    return mission_api_call(4, 0x94, arguments);
+@@ 616 1 @@
++    .diagnostic_log = mission_resources_diagnostic_log,

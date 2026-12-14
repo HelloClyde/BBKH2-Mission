@@ -1,0 +1,76 @@
+@@ 1 0 @@
++#include "port.h"
+@@ 14 2 @@
+@@ 20 0 @@
++
++enum { MAX_MAP_ATLASES=128 };
++
++static void add_preload_atlas(uint16_t ids[MAX_MAP_ATLASES],unsigned *count,uint16_t id)
++{
++    if(!atlas(id) || *count==MAX_MAP_ATLASES) return;
++    for(unsigned i=0;i<*count;i++) if(ids[i]==id) return;
++    ids[(*count)++]=id;
++}
++
++static void preload_map_atlases(void)
++{
++    uint16_t ids[MAX_MAP_ATLASES];
++    unsigned count=0;
++    add_preload_atlas(ids,&count,FIELD2(g_core_lifecycle_state_part,2));
++    const uint8_t *objects[]={g_world_map_loading_state_scaled,g_world_map_loading_state_converted};
++    const unsigned objects_count[]={FIELD2(g_world_map_loading_state_candidate,2),
++                                    (uint16_t)g_world_map_loading_state_limit};
++    /* Base images take precedence over optional shadow atlases if RAM is tight. */
++    for(unsigned layer=4;layer<=5;layer++) {
++        for(unsigned group=0;group<2;group++) {
++            if(!objects[group]) continue;
++            for(unsigned i=0;i<objects_count[group];i++) {
++                uint16_t descriptor_id=*(const uint16_t *)(objects[group]+8*i+4);
++                const uint16_t *descriptor=(const uint16_t *)entity_descriptor_get(descriptor_id);
++                if(descriptor) add_preload_atlas(ids,&count,descriptor[layer]);
++            }
++        }
++    }
++    map_images_preload(ids,count);
++}
++
++/* Loading stages are completed work, not keyboard prompts. Present each
++   segment immediately and service PCM even when no events are pending. */
++static void show_load_step(uint32_t bar, int x)
++{
++    image_draw(bar, x, 0xf8, 0xf, 4, 0, 0, 0, 0);
++    screen_present();
++    sound_pump();
++}
+@@ 38 0 @@
++    mission_plain = 1;
+@@ 81 2 @@
++    show_load_step(resource_id, 165);
+@@ 84 2 @@
+@@ 87 4 @@
++    show_load_step(resource_id, 180);
+@@ 104 4 @@
++    show_load_step(resource_id, 195);
+@@ 135 8 @@
++    show_load_step(resource_id, 210);
++    show_load_step(resource_id, 225);
+@@ 146 4 @@
++        show_load_step(resource_id, 240);
+@@ 151 4 @@
++        show_load_step(resource_id, 255);
+@@ 158 4 @@
++            show_load_step(resource_id, 270);
+@@ 166 4 @@
++                show_load_step(resource_id, 285);
+@@ 173 4 @@
++                    preload_map_atlases();
++                    show_load_step(resource_id, 300);
+@@ 191 0 @@
++    if (map_loading_index == 1) minimap_select(map_id);
++    mission_plain = 0;
+@@ 238 1 @@
++            if (g_map_tiles) {
+@@ 265 2 @@
+@@ 282 1 @@
++    map_images_release();
++    minimap_select(0);

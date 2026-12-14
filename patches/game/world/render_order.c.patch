@@ -1,0 +1,52 @@
+@@ 1 0 @@
++#include "port.h"
+@@ 6 1 @@
+@@ 11 2 @@
+@@ 744 1 @@
+@@ 771 1 @@
++                if (x < 480 + 1) {
+@@ 774 3 @@
++                    if (((remainder < 272 + 1) &&
++                         (0 - 1 < (int)(x + (uint32_t)render_order_term_part[2]))) &&
++                        (0 - 1 < (int)(remainder + (uint32_t)render_order_term_part[3]))) {
+@@ 801 1 @@
+@@ 814 1 @@
++        if (render_order_term_previous[1] == 0) {
+@@ 834 1 @@
+@@ 853 3 @@
++        if ((x < 480 + 1) && (((y = y * 0x10000 >> 0x10,
++                              y < 272 + 1 && (0 - 1 < (int)(x + (uint32_t)render_order_term_part[2]))) &&
++                             (0 - 1 < (int)(y + (uint32_t)render_order_term_part[3]))))) {
+@@ 865 1 @@
+@@ 882 1 @@
+@@ 904 1 @@
++    if (x < 480 + 1) {
+@@ 907 2 @@
++        if (((remainder_next < 272 + 1) && (0 - 1 < (int)(x + (uint32_t)render_order_term_part[2]))) &&
++            (0 - 1 < (int)(remainder_next + (uint32_t)render_order_term_part[3]))) {
+@@ 920 1 @@
+@@ 924 1 @@
+@@ 944 1 @@
++        if (((x < 480 + 1) &&
+@@ 946 2 @@
++               y < 272 + 1 && (0 - 1 < (int)(x + (uint32_t)render_order_term_part[2]))))) &&
++            (0 - 1 < (int)(y + (uint32_t)render_order_term_part[3]))) {
+@@ 1022 9 @@
+@@ 1092 1 @@
++    if (g_render_sorted_objects) {
+@@ 1095 1 @@
++    g_render_sorted_objects = 0;
+@@ 1104 1 @@
++    if (g_render_objects) {
+@@ 1107 2 @@
++    g_render_objects = 0;
++    if (g_render_edges) {
+@@ 1111 1 @@
++    g_render_edges = 0;
+@@ 1114 1 @@
++    g_render_sorted_objects = (short *)(*h1_gui->heap_allocate)(byte_count << 1);
+@@ 1117 5 @@
++    g_render_objects = (*h1_gui->heap_allocate)(byte_count * 0x14);
++    g_render_edges = (*h1_gui->heap_allocate)((int)edge_capacity << 2);
++    if (!g_render_sorted_objects || !g_render_dependency_visits || !g_render_pending_objects ||
++        !g_render_objects || !g_render_edges) {

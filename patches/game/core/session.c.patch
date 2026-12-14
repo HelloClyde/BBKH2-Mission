@@ -1,0 +1,28 @@
+@@ 1 0 @@
++#include "port.h"
++#include "profile.h"
+@@ 27 3 @@
+@@ 68 1 @@
++    /* At this point all actors and camera coordinates have been restored. */
++    if (!g_script_error) {
++        g_map_redraw_required = 1;
++        world_render_frame();
++        screen_present();
++    }
+@@ 75 1 @@
++            mission_world = 1;
+@@ 77 1 @@
++            mission_world = 0;
+@@ 87 9 @@
+@@ 102 8 @@
+@@ 115 1 @@
++                profile_begin();
+@@ 117 2 @@
++                profile_mark(UPDATE);
++                if (session_term || g_map_redraw_required || minimap_redraw_pending()) {
+@@ 120 0 @@
++                    screen_present();
++                    profile_mark(DISPLAY);
++                    profile_finish();
+@@ 563 2 @@
++            session_result = savegame_save_current_slot(g_persistence_savegame_state_4) ? 0xfe : 0;

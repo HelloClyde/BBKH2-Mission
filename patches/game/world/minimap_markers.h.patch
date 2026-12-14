@@ -1,0 +1,5 @@
+@@ 3 2 @@
++enum { MINIMAP_PORTAL=1, MINIMAP_BOSS=2, MAX_MARKERS=20+50 };
++typedef struct { int kind,x,y,left,top,right,bottom; } MapMarker;
++/** 每个传送 NPC 和存活首领最多各产生一个标记。 */
++unsigned world_minimap_markers(MapMarker markers[MAX_MARKERS]);

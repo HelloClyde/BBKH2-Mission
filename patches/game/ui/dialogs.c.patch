@@ -1,0 +1,7 @@
+@@ 485 0 @@
++        text_length = string_length((char *)text);
+@@ 486 1 @@
+@@ 593 0 @@
++        const uint32_t bytes = string_length((char *)text);
+@@ 594 2 @@
++            text_length = (uint32_t)(bytes < dialog_index);

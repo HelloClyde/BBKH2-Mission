@@ -1,0 +1,11 @@
+@@ 39 3 @@
++    /* 最少预留 512 KiB，按 64 位计算可用空间。 */
++    uint64_t available_bytes =
++        (uint64_t)capacity.free_units * capacity.sectors_per_unit * capacity.bytes_per_sector;
+@@ 128 1 @@
++    bytes_fill((uint8_t *)&g_item_extra_records, '\0', 800 * sizeof(g_item_extra_records));
+@@ 143 1 @@
++    bytes_fill((uint8_t *)&g_resource_buffers, '\0', 60000);
+@@ 392 1 @@
+@@ 407 1 @@
++                                           (uint8_t)lifecycle_flag == 0xfe)) {

@@ -1,0 +1,7 @@
+@@ 1 0 @@
++#include "port.h"
+@@ 18 1 @@
+@@ 35 2 @@
++    int x=(int16_t)g_camera_x+g_core_session_state_previous;
++    int y=(int16_t)g_camera_y+g_core_session_state;
+@@ 47 2 @@

@@ -1,0 +1,6 @@
+@@ 5 0 @@
++#include "port.h"
+@@ 113 0 @@
++    uint8_t physical=0;
++    (*h1_gui->file_read)((uint32_t)&physical, 1, 1, file_handle);
++    combat_keys_load(physical);

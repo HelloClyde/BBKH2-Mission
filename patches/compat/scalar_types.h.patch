@@ -1,0 +1,6 @@
+@@ 10 1 @@
++typedef uint16_t unaligned16 __attribute__((aligned(1),may_alias));
++#define FIELD2(v,n) (*(unaligned16 *)((uint8_t *)&(v)+(n)))
+@@ 12 1 @@
++typedef uint32_t unaligned32 __attribute__((aligned(1),may_alias));
++#define FIELD4(v,n) (*(unaligned32 *)((uint8_t *)&(v)+(n)))

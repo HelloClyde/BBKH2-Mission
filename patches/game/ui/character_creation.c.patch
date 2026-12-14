@@ -1,0 +1,16 @@
+@@ 1 0 @@
++#include "port.h"
+@@ 103 1 @@
++
+@@ 123 1 @@
++        if (g_persistence_savegame_state_4 == 0) {
+@@ 135 1 @@
++            /* The next byte after the 12-byte name is the gender field. */
++            string_copy((char *)text, "EEBBK GTeam");
+@@ 150 0 @@
++                mission_plain = 1;
+@@ 384 0 @@
++                            mission_keyboard((char *)text, 11, "角色姓名");
++                            character_creation_index = string_length((char *)text);
+@@ 542 0 @@
++    mission_plain = 0;
